@@ -1,0 +1,329 @@
+/* css/style.css */
+
+:root {
+    /* Light mode: sunrise */
+    --bg-gradient: linear-gradient(145deg, #ffb75e, #f5d0a9, #ffe6c9);
+    --sun-ray: radial-gradient(circle at 10% 20%, #ffdd88, transparent 70%);
+    --text-color: #2c1e0e;
+    --container-bg: rgba(255, 240, 220, 0.6);
+    --button-bg: rgba(255, 200, 150, 0.7);
+    --button-hover: rgba(255, 180, 120, 0.9);
+    --border-color: rgba(255, 140, 0, 0.3);
+    --shadow: 0 8px 32px rgba(255, 140, 0, 0.15);
+}
+
+body.dark {
+    /* Dark mode: night sky with stars */
+    --bg-gradient: linear-gradient(145deg, #0a1928, #1a2f3f, #1e3a5f);
+    --star-field: radial-gradient(2px 2px at 10% 20%, white, rgba(0,0,0,0)),
+                  radial-gradient(3px 3px at 25% 40%, #ffe68f, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 45% 70%, white, rgba(0,0,0,0)),
+                  radial-gradient(4px 4px at 60% 30%, #b0c4de, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 75% 85%, white, rgba(0,0,0,0)),
+                  radial-gradient(3px 3px at 90% 15%, #ffdb58, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 15% 90%, white, rgba(0,0,0,0)),
+                  radial-gradient(3px 3px at 50% 50%, #87cefa, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 80% 60%, white, rgba(0,0,0,0)),
+                  radial-gradient(4px 4px at 30% 10%, #ffa07a, rgba(0,0,0,0));
+    --text-color: #f0f5fa;
+    --container-bg: rgba(10, 25, 45, 0.7);
+    --button-bg: rgba(30, 50, 80, 0.7);
+    --button-hover: rgba(50, 70, 110, 0.9);
+    --border-color: rgba(200, 220, 255, 0.2);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    transition: background 0.5s, color 0.3s;
+    position: relative;
+}
+
+/* Efek tambahan untuk sunrise (sinar matahari) */
+body:not(.dark)::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle at 15% 25%, rgba(255, 215, 0, 0.2), transparent 50%);
+    z-index: 0;
+}
+
+/* Bintang-bintang untuk dark mode */
+body.dark::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: var(--star-field);
+    background-repeat: no-repeat;
+    background-size: 200% 200%;
+    opacity: 0.8;
+    z-index: 0;
+    animation: twinkle 8s infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--container-bg);
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    border-radius: 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+/* Sisanya hampir sama dengan CSS sebelumnya, hanya perlu penyesuaian warna jika perlu */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.time-date {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    opacity: 0.9;
+}
+
+.greeting {
+    font-size: 1.8em;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+#nameInput {
+    margin-top: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 40px;
+    background: var(--container-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+    transition: border 0.2s;
+}
+
+#nameInput:focus {
+    border-color: #888;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-weight: 500;
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-top: 0;
+}
+
+.timer {
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 4em;
+    font-weight: 300;
+    margin: 15px 0;
+    letter-spacing: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-controls button,
+.todo-actions button,
+.theme-toggle button,
+.links-input button,
+#addTask,
+#sortTasks {
+    padding: 8px 20px;
+    margin: 0 5px;
+    background: var(--button-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 40px;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+    backdrop-filter: blur(5px);
+}
+
+.timer-controls button:hover,
+.todo-actions button:hover,
+.theme-toggle button:hover,
+.links-input button:hover,
+#addTask:hover,
+#sortTasks:hover {
+    background: var(--button-hover);
+    transform: scale(1.02);
+}
+
+.todo-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 40px;
+    background: var(--container-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    outline: none;
+}
+
+#taskList {
+    list-style: none;
+    padding: 0;
+}
+
+#taskList li {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: var(--container-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    transition: background 0.2s;
+}
+
+#taskList li:hover {
+    background: var(--button-bg);
+}
+
+#taskList li .task-text {
+    flex: 1;
+    margin-left: 12px;
+    font-size: 1rem;
+}
+
+#taskList li.completed .task-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+#taskList li button {
+    margin-left: 8px;
+    padding: 5px 12px;
+    background: var(--button-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+
+#taskList li button:hover {
+    background: var(--button-hover);
+}
+
+.quick-links .links-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+#linkName,
+#linkUrl {
+    flex: 1 1 200px;
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 40px;
+    background: var(--container-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    outline: none;
+}
+
+#linksContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.link-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.link-button {
+    display: inline-block;
+    padding: 8px 18px;
+    background: var(--button-bg);
+    border-radius: 40px;
+    text-decoration: none;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.link-button:hover {
+    background: var(--button-hover);
+    transform: scale(1.02);
+}
+
+.link-item button {
+    padding: 5px 10px;
+    background: var(--button-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.link-item button:hover {
+    background: var(--button-hover);
+}
+
+.theme-toggle {
+    text-align: center;
+    margin-top: 25px;
+}
+
+#toggleTheme {
+    padding: 10px 30px;
+    border-radius: 40px;
+    background: var(--button-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#toggleTheme:hover {
+    background: var(--button-hover);
+}
